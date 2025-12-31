@@ -4,10 +4,19 @@
     <Compile Update="Form1.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="KitapIslemForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="KullaniciForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="OduncForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="PersonelForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="UyeIslemForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="YoneticiForm.cs">

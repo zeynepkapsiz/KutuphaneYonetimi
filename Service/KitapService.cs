@@ -1,10 +1,11 @@
-﻿using System;
+﻿using KutuphaneYonetimi4.DAL;
+using KutuphaneYonetimi4.Domain;
+using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using KutuphaneYonetimi4.DAL;
-using KutuphaneYonetimi4.Domain;
 
 namespace KutuphaneYonetimi4.Service
 {
@@ -17,6 +18,10 @@ namespace KutuphaneYonetimi4.Service
         public void kitapSil(int kISBN)
         {
             (new KitapDAO()).KitapSil(kISBN);
+        }
+        public DataTable kitapListesi()
+        {
+            return (new KitapDAO()).KitaplariGetir();
         }
     }
 }

@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Data;
 
 namespace KutuphaneYonetimi4.DAL
 {
@@ -65,5 +66,24 @@ namespace KutuphaneYonetimi4.DAL
                 baglanti.Close();
             }
         }
-    }
+        public DataTable KitaplariGetir()
+        {
+            DataTable tablo = new DataTable();
+            try
+            {
+                baglanti.Open();
+                string sorgu = "SELECT * FROM kitapListe"; 
+                MySqlDataAdapter da = new MySqlDataAdapter(sorgu, baglanti);
+                da.Fill(tablo);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Listeleme Hatası: " + ex.Message);
+            }
+            finally
+            {
+                baglanti.Close();
+            }
+            return tablo;
+        }
 }
