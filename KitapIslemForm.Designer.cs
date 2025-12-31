@@ -31,7 +31,7 @@
             txtISBN = new TextBox();
             txtKitapAdi = new TextBox();
             txtYazarAdi = new TextBox();
-            txtYayınevi = new TextBox();
+            txtYayinevi = new TextBox();
             txtBasimYili = new TextBox();
             label1 = new Label();
             label2 = new Label();
@@ -72,12 +72,12 @@
             txtYazarAdi.Size = new Size(329, 27);
             txtYazarAdi.TabIndex = 2;
             // 
-            // txtYayınevi
+            // txtYayinevi
             // 
-            txtYayınevi.Location = new Point(203, 228);
-            txtYayınevi.Name = "txtYayınevi";
-            txtYayınevi.Size = new Size(329, 27);
-            txtYayınevi.TabIndex = 3;
+            txtYayinevi.Location = new Point(203, 228);
+            txtYayinevi.Name = "txtYayinevi";
+            txtYayinevi.Size = new Size(329, 27);
+            txtYayinevi.TabIndex = 3;
             // 
             // txtBasimYili
             // 
@@ -134,6 +134,7 @@
             // cmbKitapTuru
             // 
             cmbKitapTuru.FormattingEnabled = true;
+            cmbKitapTuru.Items.AddRange(new object[] { "Aşk Romanı", "Anı ", "Bilim Kurgu", "Biyografi", "Deneme", "Destan", "Efsane", "Eleştiri", "Fabl", "Fantastik", "Gezi Yazısı", "Günlük ", "Hikâye", "Macera ", "Makale", "Masal", "Otobiyografi", "Polisiye", "Psikoloji", "Roman", "Söyleşi", "Şiir", "Tarih", "Tiyatro" });
             cmbKitapTuru.Location = new Point(203, 283);
             cmbKitapTuru.Name = "cmbKitapTuru";
             cmbKitapTuru.Size = new Size(329, 28);
@@ -172,6 +173,7 @@
             btnKaydet.TabIndex = 14;
             btnKaydet.Text = "Kaydet";
             btnKaydet.UseVisualStyleBackColor = true;
+            btnKaydet.Click += btnKaydet_Click;
             // 
             // dgvKitaplar
             // 
@@ -208,6 +210,7 @@
             btnSil.TabIndex = 18;
             btnSil.Text = "Sil";
             btnSil.UseVisualStyleBackColor = true;
+            btnSil.Click += btnSil_Click;
             // 
             // btnListele
             // 
@@ -217,6 +220,7 @@
             btnListele.TabIndex = 19;
             btnListele.Text = "Listele";
             btnListele.UseVisualStyleBackColor = true;
+            btnListele.Click += btnListele_Click;
             // 
             // KitapIslemForm
             // 
@@ -239,7 +243,7 @@
             Controls.Add(label2);
             Controls.Add(label1);
             Controls.Add(txtBasimYili);
-            Controls.Add(txtYayınevi);
+            Controls.Add(txtYayinevi);
             Controls.Add(txtYazarAdi);
             Controls.Add(txtKitapAdi);
             Controls.Add(txtISBN);
@@ -255,7 +259,7 @@
         private TextBox txtISBN;
         private TextBox txtKitapAdi;
         private TextBox txtYazarAdi;
-        private TextBox txtYayınevi;
+        private TextBox txtYayinevi;
         private TextBox txtBasimYili;
         private Label label1;
         private Label label2;

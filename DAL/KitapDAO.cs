@@ -17,7 +17,7 @@ namespace KutuphaneYonetimi4.DAL
         {
             try
             {
-                baglanti.Open(); 
+                baglanti.Open();
                 string sorgu = "insert into kitapListe (ISBN, kitapAdi, yazarAdi, yayinevi, tur, basimYili, stokAdet) " +
                                "values (@p1, @p2, @p3, @p4, @p5, @p6, @p7)";
 
@@ -31,7 +31,7 @@ namespace KutuphaneYonetimi4.DAL
                 komut.Parameters.AddWithValue("@p6", gKitap.BasimYili);
                 komut.Parameters.AddWithValue("@p7", gKitap.StokAdet);
 
-                komut.ExecuteNonQuery(); 
+                komut.ExecuteNonQuery();
             }
             catch (Exception ex)
             {
@@ -72,7 +72,7 @@ namespace KutuphaneYonetimi4.DAL
             try
             {
                 baglanti.Open();
-                string sorgu = "SELECT * FROM kitapListe"; 
+                string sorgu = "SELECT * FROM kitapListe";
                 MySqlDataAdapter da = new MySqlDataAdapter(sorgu, baglanti);
                 da.Fill(tablo);
             }
@@ -86,4 +86,5 @@ namespace KutuphaneYonetimi4.DAL
             }
             return tablo;
         }
+    }
 }
