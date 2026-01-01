@@ -41,5 +41,30 @@ namespace KutuphaneYonetimi4.DAL
             }
             return bulunanRol;
         }
+        public void UyeKaydet(Kullanici kUye)
+        {
+            try
+            {
+                baglanti.Open();
+                string sorgu = "INSERT INTO kutuphaneKullanici (kullaniciAd, kullaniciSoyad, kullaniciTel, kullaniciMail, sifre, uyelikTarih, role) " +
+                               "VALUES (@p1, @p2, @p3, @p4, @p5, @p6, @p7)";
+
+                MySqlCommand komut = new MySqlCommand(sorgu, baglanti);
+                komut.Parameters.AddWithValue("@p1", kUye.KullaniciAd);
+                komut.Parameters.AddWithValue("@p2", kUye.KullaniciSoyad);
+                komut.Parameters.AddWithValue("@p3", kUye.KullaniciTel);
+                komut.Parameters.AddWithValue("@p4", kUye.KullaniciMail);
+                komut.Parameters.AddWithValue("@p5", kUye.Sifre);
+                komut.Parameters.AddWithValue("@p6", kUye.UyelikTarih);
+                komut.Parameters.AddWithValue("@p7", kUye.Role);
+
+                komut.ExecuteNonQuery();
+            }
+  
+            finally
+            {
+                baglanti.Close();
+            }
+        }
     }
 }

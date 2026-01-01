@@ -1,9 +1,10 @@
-﻿using System;
+﻿using KutuphaneYonetimi4.DAL;
+using KutuphaneYonetimi4.Domain;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using KutuphaneYonetimi4.DAL;
 
 namespace KutuphaneYonetimi4.Service
 {
@@ -13,6 +14,10 @@ namespace KutuphaneYonetimi4.Service
         {
             KullaniciDAO kdao = new KullaniciDAO();
             return kdao.GirisKontrol(kMail, kSifre);
+        }
+        public void uyeKayit(string kAd, string kSoyad, string kTel, string kMail, string kSifre, DateTime kTarih, string kRole)
+        {
+            (new KullaniciDAO()).UyeKaydet(new Kullanici(kAd, kSoyad, kTel, kMail, kSifre, kTarih, kRole));
         }
     }
 }

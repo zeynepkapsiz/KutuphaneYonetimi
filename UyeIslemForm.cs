@@ -1,4 +1,5 @@
-﻿using System;
+﻿using KutuphaneYonetimi4.Service;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -15,6 +16,25 @@ namespace KutuphaneYonetimi4
         public UyeIslemForm()
         {
             InitializeComponent();
+        }
+
+        private void btnUyeKaydet_Click(object sender, EventArgs e)
+        {
+            KullaniciService ks = new KullaniciService();
+
+            // Yeni üye kaydı (Rolü otomatik 'Kullanıcı' olarak gönderiyoruz)
+            ks.uyeKayit
+            (
+                txtAd.Text,
+                txtSoyad.Text,
+                txtTel.Text,
+                txtMail.Text,
+                txtSifre.Text,
+                dtpUyelikTarihi.Value,
+                "Kullanıcı"
+            );
+
+            MessageBox.Show("Yeni üye başarıyla kaydedildi!");
         }
     }
 }
