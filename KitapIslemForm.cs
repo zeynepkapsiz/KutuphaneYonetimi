@@ -48,6 +48,7 @@ namespace KutuphaneYonetimi4
 
         private void btnSil_Click(object sender, EventArgs e)
         {
+            //Bütün bilgileri tekrar alıp sileceğime öznel değer olan ISBN alıyorum
             KitapService ks = new KitapService();
             ks.kitapSil(Convert.ToInt32(txtSilISBN.Text));
 

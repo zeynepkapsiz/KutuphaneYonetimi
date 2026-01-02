@@ -66,5 +66,27 @@ namespace KutuphaneYonetimi4.DAL
                 baglanti.Close();
             }
         }
+
+        public int MailIleIDGetir(string mail)
+        {
+            int id = -1; // Bulunamazsa -1 dönecek
+            try
+            {
+                baglanti.Open();
+                string sorgu = "SELECT kullaniciID FROM kutuphaneKullanici WHERE kullaniciMail = @p1";
+                MySqlCommand komut = new MySqlCommand(sorgu, baglanti);
+                komut.Parameters.AddWithValue("@p1", mail);
+
+                object sonuc = komut.ExecuteScalar();
+                if (sonuc != null)
+                {
+                    id = Convert.ToInt32(sonuc);
+                }
+            }
+            catch { /* Hata yönetimi */ }
+            finally { baglanti.Close(); }
+
+            return id;
+        }
     }
 }
