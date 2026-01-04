@@ -86,7 +86,6 @@ namespace KutuphaneYonetimi4.DAL
             return sayi; // CS0161 hatasını bu satır çözer
         }
 
-
         public DataTable TeslimEdilmeyenleriGetir()
         {
             DataTable tablo = new DataTable();
@@ -105,6 +104,8 @@ namespace KutuphaneYonetimi4.DAL
             }
             finally { baglanti.Close(); }
             return tablo;
+
+
         }
     }
 }

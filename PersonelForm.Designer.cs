@@ -35,7 +35,7 @@
             // 
             // btnUyeIslemleri
             // 
-            btnUyeIslemleri.Location = new Point(310, 233);
+            btnUyeIslemleri.Location = new Point(307, 199);
             btnUyeIslemleri.Name = "btnUyeIslemleri";
             btnUyeIslemleri.Size = new Size(152, 79);
             btnUyeIslemleri.TabIndex = 0;
@@ -45,7 +45,7 @@
             // 
             // btnKitapIslemleri
             // 
-            btnKitapIslemleri.Location = new Point(610, 233);
+            btnKitapIslemleri.Location = new Point(607, 199);
             btnKitapIslemleri.Name = "btnKitapIslemleri";
             btnKitapIslemleri.Size = new Size(152, 79);
             btnKitapIslemleri.TabIndex = 1;
@@ -55,7 +55,7 @@
             // 
             // btnOduncIslemleri
             // 
-            btnOduncIslemleri.Location = new Point(916, 233);
+            btnOduncIslemleri.Location = new Point(913, 199);
             btnOduncIslemleri.Name = "btnOduncIslemleri";
             btnOduncIslemleri.Size = new Size(152, 79);
             btnOduncIslemleri.TabIndex = 2;
@@ -67,7 +67,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1375, 529);
+            ClientSize = new Size(1348, 437);
             Controls.Add(btnOduncIslemleri);
             Controls.Add(btnKitapIslemleri);
             Controls.Add(btnUyeIslemleri);

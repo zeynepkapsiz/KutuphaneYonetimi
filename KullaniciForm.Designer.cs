@@ -28,12 +28,47 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Text = "KullaniciForm";
+            dgvUzerimdekiler = new DataGridView();
+            btnTalepAc = new Button();
+            ((System.ComponentModel.ISupportInitialize)dgvUzerimdekiler).BeginInit();
+            SuspendLayout();
+            // 
+            // dgvUzerimdekiler
+            // 
+            dgvUzerimdekiler.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvUzerimdekiler.Location = new Point(95, 54);
+            dgvUzerimdekiler.Name = "dgvUzerimdekiler";
+            dgvUzerimdekiler.RowHeadersWidth = 51;
+            dgvUzerimdekiler.Size = new Size(874, 282);
+            dgvUzerimdekiler.TabIndex = 0;
+            // 
+            // btnTalepAc
+            // 
+            btnTalepAc.Location = new Point(1086, 54);
+            btnTalepAc.Name = "btnTalepAc";
+            btnTalepAc.Size = new Size(170, 29);
+            btnTalepAc.TabIndex = 2;
+            btnTalepAc.Text = "Kitap Talebi Oluştur";
+            btnTalepAc.UseVisualStyleBackColor = true;
+            btnTalepAc.Click += btnTalepAc_Click_1;
+            // 
+            // KullaniciForm
+            // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(1311, 447);
+            Controls.Add(btnTalepAc);
+            Controls.Add(dgvUzerimdekiler);
+            Name = "KullaniciForm";
+            Text = "KullaniciForm";
+            Load += KullaniciForm_Load;
+            ((System.ComponentModel.ISupportInitialize)dgvUzerimdekiler).EndInit();
+            ResumeLayout(false);
         }
 
         #endregion
+
+        private DataGridView dgvUzerimdekiler;
+        private Button btnTalepAc;
     }
 }

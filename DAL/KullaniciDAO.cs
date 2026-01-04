@@ -1,10 +1,11 @@
-﻿using System;
+﻿using KutuphaneYonetimi4.Domain;
+using MySql.Data.MySqlClient;
+using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using MySql.Data.MySqlClient;
-using KutuphaneYonetimi4.Domain;
 
 namespace KutuphaneYonetimi4.DAL
 {
@@ -83,7 +84,43 @@ namespace KutuphaneYonetimi4.DAL
                     id = Convert.ToInt32(sonuc);
                 }
             }
-            catch { /* Hata yönetimi */ }
+            catch 
+            { 
+            }
+            finally 
+            { 
+                baglanti.Close();
+            }
+
+            return id;
+        }
+
+        internal int GirisYap(string mail, string sifre)
+        {
+            int id = -1;
+            try
+            {
+                if (baglanti.State == ConnectionState.Closed) baglanti.Open();
+
+                string sorgu = "SELECT kullaniciID FROM kutuphaneKullanici WHERE kullaniciMail=@p1 AND sifre=@p2";
+
+                MySqlCommand komut = new MySqlCommand(sorgu, baglanti);
+                komut.Parameters.AddWithValue("@p1", mail.Trim()); 
+                komut.Parameters.AddWithValue("@p2", sifre.Trim());
+
+                object sonuc = komut.ExecuteScalar();
+
+                if (sonuc != null && sonuc != DBNull.Value)
+                {
+                    id = Convert.ToInt32(sonuc);
+                }
+            }
+            catch (Exception ex)
+            {
+              
+                System.Windows.Forms.MessageBox.Show("SQL Hatası: " + ex.Message);
+                id = -1;
+            }
             finally { baglanti.Close(); }
 
             return id;
