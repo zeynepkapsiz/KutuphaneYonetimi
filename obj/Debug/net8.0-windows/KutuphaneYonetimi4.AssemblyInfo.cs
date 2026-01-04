@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("KutuphaneYonetimi4")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+70972e16d459ff62bc00138c6d117d7e49b16af7")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+eaa24ab1aa45367b30daedaf4e0e4425507e8aaf")]
 [assembly: System.Reflection.AssemblyProductAttribute("KutuphaneYonetimi4")]
 [assembly: System.Reflection.AssemblyTitleAttribute("KutuphaneYonetimi4")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

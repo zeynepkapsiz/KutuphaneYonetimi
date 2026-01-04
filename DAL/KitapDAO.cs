@@ -66,6 +66,25 @@ namespace KutuphaneYonetimi4.DAL
                 baglanti.Close();
             }
         }
+
+        public int StokGetir(int isbn)
+        {
+            int stok = 0;
+            try
+            {
+                baglanti.Open();
+                string sorgu = "SELECT stokAdet FROM kitapListe WHERE ISBN = @p1";
+                MySqlCommand komut = new MySqlCommand(sorgu, baglanti);
+                komut.Parameters.AddWithValue("@p1", isbn);
+
+                object sonuc = komut.ExecuteScalar();
+                if (sonuc != null) stok = Convert.ToInt32(sonuc);
+            }
+            catch { stok = 0; }
+            finally { baglanti.Close(); }
+
+            return stok;
+        }
         public DataTable KitaplariGetir()
         {
             DataTable tablo = new DataTable();
@@ -85,6 +104,9 @@ namespace KutuphaneYonetimi4.DAL
                 baglanti.Close();
             }
             return tablo;
+
+ 
+
         }
     }
 }
