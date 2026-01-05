@@ -43,8 +43,6 @@ namespace KutuphaneYonetimi4.DAL
             try
             {
                 if (baglanti.State == ConnectionState.Closed) baglanti.Open();
-
-                // SQL Mantığı: 'Tur' sütununa göre paketle (GROUP BY) ve her paketi say (COUNT)
                 string sorgu = "SELECT Tur as 'Kitap Türü', COUNT(*) as 'Kitap Sayısı' " +
                                "FROM kitapListe " +
                                "GROUP BY Tur " +
@@ -56,6 +54,51 @@ namespace KutuphaneYonetimi4.DAL
             catch (Exception ex)
             {
                 System.Windows.Forms.MessageBox.Show("Tür İstatistik Hatası: " + ex.Message);
+            }
+            finally { baglanti.Close(); }
+            return dt;
+        }
+        public DataTable AylikOduncIstatistikGetir()
+        {
+            DataTable dt = new DataTable();
+            try
+            {
+                if (baglanti.State == ConnectionState.Closed) baglanti.Open();
+
+                // HATA ÇÖZÜMÜ: Tablo adını 'OduncIslem' yaptık ve GROUP BY hatasını düzelttik
+                // verilisTarihi sütununun adından emin ol, gerekirse 'oduncTarihi' yap.
+                string sorgu = @"SELECT DATE_FORMAT(verilisTarihi, '%Y-%m') as 'Ay', 
+                               COUNT(*) as 'Verilen Kitap Sayısı' 
+                        FROM OduncIslem 
+                        GROUP BY DATE_FORMAT(verilisTarihi, '%Y-%m') 
+                        ORDER BY Ay DESC";
+
+                MySqlDataAdapter da = new MySqlDataAdapter(sorgu, baglanti);
+                da.Fill(dt);
+            }
+            catch (Exception ex)
+            {
+                System.Windows.Forms.MessageBox.Show("Aylık İstatistik Hatası: " + ex.Message);
+            }
+            finally { baglanti.Close(); }
+            return dt;
+        }
+        public DataTable KitapTalepleriniGetir()
+        {
+            DataTable dt = new DataTable();
+            try
+            {
+                if (baglanti.State == ConnectionState.Closed) baglanti.Open();
+                string sorgu = "SELECT kullaniciID as 'Üye ID', kitapAdi as 'İstenen Kitap', " +
+                               "yazarAdi as 'Yazar', talepTarihi as 'Talep Tarihi' " +
+                               "FROM kitapTalepleri ORDER BY talepTarihi DESC";
+
+                MySqlDataAdapter da = new MySqlDataAdapter(sorgu, baglanti);
+                da.Fill(dt);
+            }
+            catch (Exception ex)
+            {
+                System.Windows.Forms.MessageBox.Show("Talep Listeleme Hatası: " + ex.Message);
             }
             finally { baglanti.Close(); }
             return dt;

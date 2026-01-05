@@ -125,5 +125,60 @@ namespace KutuphaneYonetimi4.DAL
 
             return id;
         }
+
+        public DataTable TumKullanicilariGetir()
+        {
+            DataTable dt = new DataTable();
+            try
+            {
+                if (baglanti.State == ConnectionState.Closed) baglanti.Open();
+                string sorgu = "SELECT kullaniciID, kullaniciAd, kullaniciSoyad, kullaniciMail, role FROM kutuphaneKullanici";
+                MySqlDataAdapter da = new MySqlDataAdapter(sorgu, baglanti);
+                da.Fill(dt);
+            }
+            catch (Exception ex) { System.Windows.Forms.MessageBox.Show("Liste Hatası: " + ex.Message); }
+            finally { baglanti.Close(); }
+            return dt;
+        }
+
+        public bool KullaniciEkle(string ad, string soyad, string tel, string mail, string sifre, string rol)
+        {
+            try
+            {
+                if (baglanti.State == ConnectionState.Closed) baglanti.Open();
+                string sorgu = "INSERT INTO kutuphaneKullanici (kullaniciAd, kullaniciSoyad, kullaniciTel, kullaniciMail, sifre, role, uyelikTarih) " +
+                               "VALUES (@p1, @p2, @p3, @p4, @p5, @p6, CURDATE())";
+
+                MySqlCommand komut = new MySqlCommand(sorgu, baglanti);
+                komut.Parameters.AddWithValue("@p1", ad);
+                komut.Parameters.AddWithValue("@p2", soyad);
+                komut.Parameters.AddWithValue("@p3", tel);
+                komut.Parameters.AddWithValue("@p4", mail);
+                komut.Parameters.AddWithValue("@p5", sifre);
+                komut.Parameters.AddWithValue("@p6", rol);
+
+                return komut.ExecuteNonQuery() > 0;
+            }
+            catch (Exception ex)
+            {
+                System.Windows.Forms.MessageBox.Show("Ekleme Hatası: " + ex.Message);
+                return false;
+            }
+            finally { baglanti.Close(); }
+
+        }
+        public bool KullaniciSil(int id)
+        {
+            try
+            {
+                if (baglanti.State == ConnectionState.Closed) baglanti.Open();
+                string sorgu = "DELETE FROM kutuphaneKullanici WHERE kullaniciID = @p1";
+                MySqlCommand komut = new MySqlCommand(sorgu, baglanti);
+                komut.Parameters.AddWithValue("@p1", id);
+                return komut.ExecuteNonQuery() > 0;
+            }
+            catch { return false; }
+            finally { baglanti.Close(); }
+        }
     }
 }
