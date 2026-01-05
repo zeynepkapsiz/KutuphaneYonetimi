@@ -22,7 +22,15 @@ namespace KutuphaneYonetimi4
         {
             KullaniciService ks = new KullaniciService();
 
-            // Yeni üye kaydı (Rolü otomatik 'Kullanıcı' olarak gönderiyoruz)
+            if (string.IsNullOrWhiteSpace(txtAd.Text) ||
+           string.IsNullOrWhiteSpace(txtSoyad.Text) ||
+           string.IsNullOrWhiteSpace(txtTel.Text) ||
+           string.IsNullOrWhiteSpace(txtMail.Text) ||
+           string.IsNullOrWhiteSpace(txtSifre.Text))
+            {
+                MessageBox.Show("Lütfen tüm alanları eksiksiz doldurunuz!", "Eksik Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             ks.uyeKayit
             (
                 txtAd.Text,

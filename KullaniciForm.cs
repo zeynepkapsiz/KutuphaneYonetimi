@@ -13,20 +13,20 @@ namespace KutuphaneYonetimi4
 {
     public partial class KullaniciForm : Form
     {
-            int kullaniciID; 
+        int kullaniciID;
 
-            public KullaniciForm(int uyeID) 
-            {
-                InitializeComponent();
-                this.kullaniciID = uyeID; 
-            }
+        public KullaniciForm(int uyeID)
+        {
+            InitializeComponent();
+            this.kullaniciID = uyeID;
+        }
 
 
 
-            private void KullaniciForm_Load(object sender, EventArgs e)
-            {
+        private void KullaniciForm_Load(object sender, EventArgs e)
+        {
             UzerimdekiKitaplariGetir();
-            }
+        }
 
         private void UzerimdekiKitaplariGetir()
         {
@@ -60,6 +60,11 @@ namespace KutuphaneYonetimi4
         {
             TalepForm tf = new TalepForm(kullaniciID);
             tf.Show();
+
+        }
+
+        private void pictureBox1_Click(object sender, EventArgs e)
+        {
 
         }
     }

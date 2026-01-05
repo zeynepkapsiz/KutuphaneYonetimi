@@ -48,6 +48,7 @@
             txtSilISBN = new TextBox();
             btnSil = new Button();
             btnListele = new Button();
+            label9 = new Label();
             ((System.ComponentModel.ISupportInitialize)dgvKitaplar).BeginInit();
             SuspendLayout();
             // 
@@ -167,12 +168,14 @@
             // 
             // btnKaydet
             // 
+            btnKaydet.BackColor = Color.LawnGreen;
+            btnKaydet.ForeColor = Color.Green;
             btnKaydet.Location = new Point(234, 450);
             btnKaydet.Name = "btnKaydet";
             btnKaydet.Size = new Size(94, 29);
             btnKaydet.TabIndex = 14;
             btnKaydet.Text = "Kaydet";
-            btnKaydet.UseVisualStyleBackColor = true;
+            btnKaydet.UseVisualStyleBackColor = false;
             btnKaydet.Click += btnKaydet_Click;
             // 
             // dgvKitaplar
@@ -204,16 +207,19 @@
             // 
             // btnSil
             // 
+            btnSil.BackColor = Color.OrangeRed;
+            btnSil.ForeColor = Color.Maroon;
             btnSil.Location = new Point(955, 450);
             btnSil.Name = "btnSil";
             btnSil.Size = new Size(94, 29);
             btnSil.TabIndex = 18;
             btnSil.Text = "Sil";
-            btnSil.UseVisualStyleBackColor = true;
+            btnSil.UseVisualStyleBackColor = false;
             btnSil.Click += btnSil_Click;
             // 
             // btnListele
             // 
+            btnListele.ForeColor = Color.Teal;
             btnListele.Location = new Point(406, 450);
             btnListele.Name = "btnListele";
             btnListele.Size = new Size(94, 29);
@@ -222,11 +228,22 @@
             btnListele.UseVisualStyleBackColor = true;
             btnListele.Click += btnListele_Click;
             // 
+            // label9
+            // 
+            label9.AutoSize = true;
+            label9.Location = new Point(16, 18);
+            label9.Name = "label9";
+            label9.Size = new Size(106, 20);
+            label9.TabIndex = 20;
+            label9.Text = "Yeni Kitap Ekle";
+            // 
             // KitapIslemForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.Azure;
             ClientSize = new Size(1379, 527);
+            Controls.Add(label9);
             Controls.Add(btnListele);
             Controls.Add(btnSil);
             Controls.Add(label8);
@@ -276,5 +293,6 @@
         private TextBox txtSilISBN;
         private Button btnSil;
         private Button btnListele;
+        private Label label9;
     }
 }

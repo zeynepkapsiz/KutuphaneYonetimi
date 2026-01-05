@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(YoneticiForm));
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
             dgvGecikenler = new DataGridView();
@@ -53,6 +54,12 @@
             label3 = new Label();
             label2 = new Label();
             label1 = new Label();
+            label7 = new Label();
+            label8 = new Label();
+            label9 = new Label();
+            label10 = new Label();
+            label11 = new Label();
+            pictureBox1 = new PictureBox();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvGecikenler).BeginInit();
@@ -64,6 +71,7 @@
             ((System.ComponentModel.ISupportInitialize)dgvAylikRapor).BeginInit();
             tabPage5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvKullanicilar).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // tabControl1
@@ -81,17 +89,20 @@
             // 
             // tabPage1
             // 
+            tabPage1.BackColor = Color.Azure;
+            tabPage1.Controls.Add(label7);
             tabPage1.Controls.Add(dgvGecikenler);
+            tabPage1.ForeColor = Color.Teal;
             tabPage1.Location = new Point(4, 29);
             tabPage1.Name = "tabPage1";
             tabPage1.Padding = new Padding(3);
             tabPage1.Size = new Size(717, 403);
             tabPage1.TabIndex = 0;
             tabPage1.Text = "Geciken Kitaplar";
-            tabPage1.UseVisualStyleBackColor = true;
             // 
             // dgvGecikenler
             // 
+            dgvGecikenler.BackgroundColor = SystemColors.GradientActiveCaption;
             dgvGecikenler.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvGecikenler.Location = new Point(140, 78);
             dgvGecikenler.Name = "dgvGecikenler";
@@ -101,17 +112,20 @@
             // 
             // tabPage2
             // 
+            tabPage2.BackColor = Color.Azure;
+            tabPage2.Controls.Add(label8);
             tabPage2.Controls.Add(dgvTurler);
+            tabPage2.ForeColor = Color.Teal;
             tabPage2.Location = new Point(4, 29);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(3);
             tabPage2.Size = new Size(717, 403);
             tabPage2.TabIndex = 1;
             tabPage2.Text = "Tür İstatistikleri";
-            tabPage2.UseVisualStyleBackColor = true;
             // 
             // dgvTurler
             // 
+            dgvTurler.BackgroundColor = SystemColors.GradientActiveCaption;
             dgvTurler.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvTurler.Location = new Point(143, 81);
             dgvTurler.Name = "dgvTurler";
@@ -121,37 +135,43 @@
             // 
             // tabPage3
             // 
+            tabPage3.BackColor = Color.Azure;
+            tabPage3.Controls.Add(label9);
             tabPage3.Controls.Add(dgvTalepler);
+            tabPage3.ForeColor = Color.Teal;
             tabPage3.Location = new Point(4, 29);
             tabPage3.Name = "tabPage3";
             tabPage3.Padding = new Padding(3);
             tabPage3.Size = new Size(717, 403);
             tabPage3.TabIndex = 2;
             tabPage3.Text = "Kitap Talepleri";
-            tabPage3.UseVisualStyleBackColor = true;
             // 
             // dgvTalepler
             // 
+            dgvTalepler.BackgroundColor = SystemColors.GradientActiveCaption;
             dgvTalepler.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvTalepler.Location = new Point(156, 81);
+            dgvTalepler.Location = new Point(149, 81);
             dgvTalepler.Name = "dgvTalepler";
             dgvTalepler.RowHeadersWidth = 51;
-            dgvTalepler.Size = new Size(401, 252);
+            dgvTalepler.Size = new Size(417, 258);
             dgvTalepler.TabIndex = 0;
             // 
             // tabPage4
             // 
+            tabPage4.BackColor = Color.Azure;
+            tabPage4.Controls.Add(label10);
             tabPage4.Controls.Add(dgvAylikRapor);
+            tabPage4.ForeColor = Color.Teal;
             tabPage4.Location = new Point(4, 29);
             tabPage4.Name = "tabPage4";
             tabPage4.Padding = new Padding(3);
             tabPage4.Size = new Size(717, 403);
             tabPage4.TabIndex = 3;
             tabPage4.Text = "Aylık Rapor";
-            tabPage4.UseVisualStyleBackColor = true;
             // 
             // dgvAylikRapor
             // 
+            dgvAylikRapor.BackgroundColor = SystemColors.GradientActiveCaption;
             dgvAylikRapor.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvAylikRapor.Location = new Point(129, 69);
             dgvAylikRapor.Name = "dgvAylikRapor";
@@ -161,6 +181,9 @@
             // 
             // tabPage5
             // 
+            tabPage5.BackColor = Color.Azure;
+            tabPage5.Controls.Add(pictureBox1);
+            tabPage5.Controls.Add(label11);
             tabPage5.Controls.Add(dgvKullanicilar);
             tabPage5.Controls.Add(btnSil);
             tabPage5.Controls.Add(btnKaydet);
@@ -176,18 +199,20 @@
             tabPage5.Controls.Add(label3);
             tabPage5.Controls.Add(label2);
             tabPage5.Controls.Add(label1);
+            tabPage5.ForeColor = Color.Teal;
             tabPage5.Location = new Point(4, 29);
             tabPage5.Name = "tabPage5";
             tabPage5.Padding = new Padding(3);
             tabPage5.Size = new Size(717, 403);
             tabPage5.TabIndex = 4;
             tabPage5.Text = "Yeni Kullanıcı Tanımla";
-            tabPage5.UseVisualStyleBackColor = true;
             tabPage5.Click += tabPage5_Click;
             // 
             // dgvKullanicilar
             // 
+            dgvKullanicilar.BackgroundColor = SystemColors.GradientActiveCaption;
             dgvKullanicilar.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvKullanicilar.GridColor = SystemColors.GradientActiveCaption;
             dgvKullanicilar.Location = new Point(381, 79);
             dgvKullanicilar.Name = "dgvKullanicilar";
             dgvKullanicilar.RowHeadersWidth = 51;
@@ -196,22 +221,26 @@
             // 
             // btnSil
             // 
+            btnSil.BackColor = Color.OrangeRed;
+            btnSil.ForeColor = Color.Maroon;
             btnSil.Location = new Point(242, 337);
             btnSil.Name = "btnSil";
             btnSil.Size = new Size(94, 29);
             btnSil.TabIndex = 13;
             btnSil.Text = "Sil";
-            btnSil.UseVisualStyleBackColor = true;
+            btnSil.UseVisualStyleBackColor = false;
             btnSil.Click += btnSil_Click;
             // 
             // btnKaydet
             // 
+            btnKaydet.BackColor = Color.LightGreen;
+            btnKaydet.ForeColor = Color.Green;
             btnKaydet.Location = new Point(115, 337);
             btnKaydet.Name = "btnKaydet";
             btnKaydet.Size = new Size(94, 29);
             btnKaydet.TabIndex = 12;
             btnKaydet.Text = "Kaydet";
-            btnKaydet.UseVisualStyleBackColor = true;
+            btnKaydet.UseVisualStyleBackColor = false;
             btnKaydet.Click += btnKaydet_Click;
             // 
             // cmbRol
@@ -312,27 +341,88 @@
             label1.TabIndex = 0;
             label1.Text = "Ad";
             // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Location = new Point(140, 43);
+            label7.Name = "label7";
+            label7.Size = new Size(167, 20);
+            label7.TabIndex = 1;
+            label7.Text = "Teslimi Geciken Kitaplar";
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Location = new Point(143, 46);
+            label8.Name = "label8";
+            label8.Size = new Size(157, 20);
+            label8.TabIndex = 2;
+            label8.Text = "Türler ve Kitap Sayıları";
+            // 
+            // label9
+            // 
+            label9.AutoSize = true;
+            label9.Location = new Point(149, 42);
+            label9.Name = "label9";
+            label9.Size = new Size(228, 20);
+            label9.TabIndex = 2;
+            label9.Text = "Okuyucuların Talep Ettiği Kitaplar";
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Location = new Point(129, 32);
+            label10.Name = "label10";
+            label10.Size = new Size(141, 20);
+            label10.TabIndex = 1;
+            label10.Text = "Aylık Kitap Dağılımı";
+            // 
+            // label11
+            // 
+            label11.AutoSize = true;
+            label11.ForeColor = Color.DarkOliveGreen;
+            label11.Location = new Point(115, 28);
+            label11.Name = "label11";
+            label11.Size = new Size(151, 20);
+            label11.TabIndex = 15;
+            label11.Text = "Yeni Kullanıcı Tanımla";
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.BackgroundImage = (Image)resources.GetObject("pictureBox1.BackgroundImage");
+            pictureBox1.Location = new Point(44, 14);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(49, 45);
+            pictureBox1.TabIndex = 16;
+            pictureBox1.TabStop = false;
+            // 
             // YoneticiForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(730, 441);
+            BackColor = Color.Azure;
+            ClientSize = new Size(724, 439);
             Controls.Add(tabControl1);
             Name = "YoneticiForm";
             Text = "YoneticiForm";
             Load += YoneticiForm_Load;
             tabControl1.ResumeLayout(false);
             tabPage1.ResumeLayout(false);
+            tabPage1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvGecikenler).EndInit();
             tabPage2.ResumeLayout(false);
+            tabPage2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvTurler).EndInit();
             tabPage3.ResumeLayout(false);
+            tabPage3.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvTalepler).EndInit();
             tabPage4.ResumeLayout(false);
+            tabPage4.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvAylikRapor).EndInit();
             tabPage5.ResumeLayout(false);
             tabPage5.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvKullanicilar).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
         }
 
@@ -363,5 +453,11 @@
         private Button btnSil;
         private Button btnKaydet;
         private DataGridView dgvKullanicilar;
+        private Label label7;
+        private Label label8;
+        private Label label9;
+        private Label label10;
+        private PictureBox pictureBox1;
+        private Label label11;
     }
 }

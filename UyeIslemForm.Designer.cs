@@ -88,17 +88,20 @@
             // 
             // btnUyeKaydet
             // 
+            btnUyeKaydet.BackColor = Color.GreenYellow;
+            btnUyeKaydet.ForeColor = Color.DarkGreen;
             btnUyeKaydet.Location = new Point(602, 411);
             btnUyeKaydet.Name = "btnUyeKaydet";
             btnUyeKaydet.Size = new Size(94, 29);
             btnUyeKaydet.TabIndex = 6;
             btnUyeKaydet.Text = "Kaydet";
-            btnUyeKaydet.UseVisualStyleBackColor = true;
+            btnUyeKaydet.UseVisualStyleBackColor = false;
             btnUyeKaydet.Click += btnUyeKaydet_Click;
             // 
             // label1
             // 
             label1.AutoSize = true;
+            label1.ForeColor = Color.Teal;
             label1.Location = new Point(357, 89);
             label1.Name = "label1";
             label1.Size = new Size(28, 20);
@@ -108,6 +111,7 @@
             // label2
             // 
             label2.AutoSize = true;
+            label2.ForeColor = Color.Teal;
             label2.Location = new Point(357, 140);
             label2.Name = "label2";
             label2.Size = new Size(50, 20);
@@ -117,6 +121,7 @@
             // Telefon
             // 
             Telefon.AutoSize = true;
+            Telefon.ForeColor = Color.Teal;
             Telefon.Location = new Point(357, 196);
             Telefon.Name = "Telefon";
             Telefon.Size = new Size(58, 20);
@@ -126,6 +131,7 @@
             // label4
             // 
             label4.AutoSize = true;
+            label4.ForeColor = Color.Teal;
             label4.Location = new Point(357, 252);
             label4.Name = "label4";
             label4.Size = new Size(60, 20);
@@ -135,6 +141,7 @@
             // label5
             // 
             label5.AutoSize = true;
+            label5.ForeColor = Color.Teal;
             label5.Location = new Point(357, 304);
             label5.Name = "label5";
             label5.Size = new Size(39, 20);
@@ -144,6 +151,7 @@
             // label6
             // 
             label6.AutoSize = true;
+            label6.ForeColor = Color.Teal;
             label6.Location = new Point(357, 364);
             label6.Name = "label6";
             label6.Size = new Size(40, 20);
@@ -154,6 +162,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.Azure;
             ClientSize = new Size(1385, 530);
             Controls.Add(label6);
             Controls.Add(label5);

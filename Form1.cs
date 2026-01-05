@@ -4,6 +4,18 @@ namespace KutuphaneYonetimi4
 {
     public partial class Form1 : Form
     {
+        string[] kitapSozleri = {
+      "Kitaplar, sessiz öðretmenlerdir.",
+      "Okumak, iki ruh arasýnda kurulan bir köprüdür.",
+      "Bir kütüphane, bir hapishaneyi kapatýr.",
+      "Kitap, cebinizde taþýdýðýnýz bir bahçe gibidir.",
+      "Ýyi bir kitap, iyi bir arkadaþtýr.",
+      "Kitapsýz bir ev, ruhsuz bir beden gibidir.",
+      "Okumak gýdadýr, okuyan insan tok kalýr.",
+      "Bir kitap dünyadan daha büyüktür.",
+      "Kitaplar ruhun ilacýdýr." };
+
+
         public Form1()
         {
             InitializeComponent();
@@ -13,7 +25,7 @@ namespace KutuphaneYonetimi4
         {
             int girisYapanID = (new KullaniciDAO()).GirisYap(txtMail.Text, txtSifre.Text);
 
-            if (girisYapanID != -1) 
+            if (girisYapanID != -1)
             {
                 KutuphaneYonetimi4.Service.KullaniciService ks = new KutuphaneYonetimi4.Service.KullaniciService();
                 string gelenRol = ks.kullaniciGirisYap(txtMail.Text, txtSifre.Text);
@@ -40,6 +52,13 @@ namespace KutuphaneYonetimi4
                 MessageBox.Show("Hata: Mail veya Þifre yanlýþ! Lütfen tekrar deneyin.");
             }
 
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            Random rnd = new Random();
+            int index = rnd.Next(kitapSozleri.Length);
+            lblKitapSozu.Text = "“ " + kitapSozleri[index] + " ”";
         }
     }
 }

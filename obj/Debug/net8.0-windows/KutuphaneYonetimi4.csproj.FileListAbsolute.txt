@@ -25,3 +25,4 @@ C:\Users\zeyne\OneDrive\Masaüstü\c# projelerim\KutuphaneYonetimi4\KutuphaneYon
 C:\Users\zeyne\OneDrive\Masaüstü\c# projelerim\KutuphaneYonetimi4\KutuphaneYonetimi4\obj\Debug\net8.0-windows\KutuphaneYonetimi4.OduncForm.resources
 C:\Users\zeyne\OneDrive\Masaüstü\c# projelerim\KutuphaneYonetimi4\KutuphaneYonetimi4\obj\Debug\net8.0-windows\KutuphaneYonetimi4.UyeIslemForm.resources
 C:\Users\zeyne\OneDrive\Masaüstü\c# projelerim\KutuphaneYonetimi4\KutuphaneYonetimi4\obj\Debug\net8.0-windows\KutuphaneYonetimi4.TalepForm.resources
+C:\Users\zeyne\OneDrive\Masaüstü\c# projelerim\KutuphaneYonetimi4\KutuphaneYonetimi4\obj\Debug\net8.0-windows\KutuphaneYonetimi4.Properties.Resources.resources
