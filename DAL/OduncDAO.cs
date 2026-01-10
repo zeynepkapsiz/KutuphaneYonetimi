@@ -13,7 +13,6 @@ namespace KutuphaneYonetimi4.DAL
     {
         MySqlConnection baglanti = new MySqlConnection("Server=172.21.54.253;Database=26_132430055;User ID=26_132430055;Password=İnif123.;");
         public string stokSorgu = "UPDATE kitapListe SET stokAdet = stokAdet - 1 WHERE ISBN = @isbn";
-        // 1. ÖDÜNÇ VERME (Kayıt Ekleme)
         public void OduncVer(OduncIslem islem)
         {
             try
@@ -24,7 +23,7 @@ namespace KutuphaneYonetimi4.DAL
                                    "VALUES (@p1, @p2, @p3, @p4, 0)";
                 MySqlCommand ekleKomut = new MySqlCommand(ekleSorgu, baglanti);
                 ekleKomut.Parameters.AddWithValue("@p1", islem.kullaniciID);
-                ekleKomut.Parameters.AddWithValue("@p2", islem.kitapID); // Burası veritabanındaki kitapID (ISBN)
+                ekleKomut.Parameters.AddWithValue("@p2", islem.kitapID); 
                 ekleKomut.Parameters.AddWithValue("@p3", islem.verilisTarihi);
                 ekleKomut.Parameters.AddWithValue("@p4", islem.teslimTarihi);
                 ekleKomut.ExecuteNonQuery();
@@ -35,7 +34,6 @@ namespace KutuphaneYonetimi4.DAL
 
                 int etkilenenSatir = stokKomut.ExecuteNonQuery();
 
-                // Eğer etkilenenSatir 0 ise, yazdığın ISBN veritabanında bulunamamış demektir!
                 if (etkilenenSatir == 0)
                 {
                     MessageBox.Show("Hata: ISBN yanlış olabilir.");
@@ -77,13 +75,12 @@ namespace KutuphaneYonetimi4.DAL
                 MySqlCommand komut = new MySqlCommand(sorgu, baglanti);
                 komut.Parameters.AddWithValue("@p1", uID);
 
-                // ExecuteScalar tek bir değer (sayı) döndürmek için kullanılır
                 sayi = Convert.ToInt32(komut.ExecuteScalar());
             }
-            catch { sayi = 0; } // Hata olursa 0 döndür ki işlem güvenli kalsın
+            catch { sayi = 0; } 
             finally { baglanti.Close(); }
 
-            return sayi; // CS0161 hatasını bu satır çözer
+            return sayi; 
         }
 
         public DataTable TeslimEdilmeyenleriGetir()

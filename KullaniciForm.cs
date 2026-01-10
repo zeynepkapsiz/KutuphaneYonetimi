@@ -20,9 +20,6 @@ namespace KutuphaneYonetimi4
             InitializeComponent();
             this.kullaniciID = uyeID;
         }
-
-
-
         private void KullaniciForm_Load(object sender, EventArgs e)
         {
             UzerimdekiKitaplariGetir();
@@ -30,7 +27,6 @@ namespace KutuphaneYonetimi4
 
         private void UzerimdekiKitaplariGetir()
         {
-            // Veritabanı bağlantısı
             MySqlConnection baglanti = new MySqlConnection("Server=172.21.54.253;Database=26_132430055;User ID=26_132430055;Password=İnif123.;");
 
             try

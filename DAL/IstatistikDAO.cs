@@ -64,9 +64,6 @@ namespace KutuphaneYonetimi4.DAL
             try
             {
                 if (baglanti.State == ConnectionState.Closed) baglanti.Open();
-
-                // HATA ÇÖZÜMÜ: Tablo adını 'OduncIslem' yaptık ve GROUP BY hatasını düzelttik
-                // verilisTarihi sütununun adından emin ol, gerekirse 'oduncTarihi' yap.
                 string sorgu = @"SELECT DATE_FORMAT(verilisTarihi, '%Y-%m') as 'Ay', 
                                COUNT(*) as 'Verilen Kitap Sayısı' 
                         FROM OduncIslem 

@@ -36,14 +36,12 @@ namespace KutuphaneYonetimi4
         {
 
             KutuphaneYonetimi4.DAL.KullaniciDAO kdao = new KutuphaneYonetimi4.DAL.KullaniciDAO();
-
-            // Tüm alanları veri tabanı yapına göre gönderiyoruz
             bool sonuc = kdao.KullaniciEkle(txtAd.Text, txtSoyad.Text, txtTel.Text, txtMail.Text, txtSifre.Text, cmbRol.SelectedItem.ToString());
 
             if (sonuc)
             {
                 MessageBox.Show("Kayıt Başarılı!");
-                dgvKullanicilar.DataSource = kdao.TumKullanicilariGetir(); // Listeyi yenile
+                dgvKullanicilar.DataSource = kdao.TumKullanicilariGetir(); 
             }
         }
 

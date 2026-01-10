@@ -45,7 +45,7 @@ namespace KutuphaneYonetimi4
                     kf.Show();
                 }
 
-                this.Hide(); // Ekranýný gizle
+                this.Hide(); // Ekranýný gizleme
             }
             else
             {

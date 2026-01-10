@@ -70,7 +70,7 @@ namespace KutuphaneYonetimi4.DAL
 
         public int MailIleIDGetir(string mail)
         {
-            int id = -1; // Bulunamazsa -1 dönecek
+            int id = -1; 
             try
             {
                 baglanti.Open();
