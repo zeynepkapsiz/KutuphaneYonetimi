@@ -87,11 +87,12 @@
             lblKitapSozu.AutoSize = true;
             lblKitapSozu.BackColor = SystemColors.GradientActiveCaption;
             lblKitapSozu.Font = new Font("Times New Roman", 12F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 162);
-            lblKitapSozu.Location = new Point(554, 81);
+            lblKitapSozu.Location = new Point(554, 114);
             lblKitapSozu.Name = "lblKitapSozu";
             lblKitapSozu.Size = new Size(422, 23);
             lblKitapSozu.TabIndex = 5;
             lblKitapSozu.Text = "Kitap, insanın cebinde taşıdığı bir bahçe gibidir...";
+            lblKitapSozu.Click += lblKitapSozu_Click;
             // 
             // Form1
             // 

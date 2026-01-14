@@ -60,5 +60,11 @@ namespace KutuphaneYonetimi4
             int index = rnd.Next(kitapSozleri.Length);
             lblKitapSozu.Text = "“ " + kitapSozleri[index] + " ”";
         }
+
+        private void lblKitapSozu_Click(object sender, EventArgs e)
+        {
+
+
+        }
     }
 }
